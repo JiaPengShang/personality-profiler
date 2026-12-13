@@ -1,53 +1,77 @@
-# Assignment 1 - Online Psychological Profiling
+# Personality Profiler
 
-This project implements the `159.352` Assignment 1 brief using `FastAPI`, vanilla `HTML/CSS/JavaScript`, and Docker.
+A small web application that turns a 20-question personality questionnaire into a written profile. It is built with **FastAPI**, vanilla **HTML/CSS/JavaScript** and **Docker**.
+
+Each submission produces:
+
+* Big Five trait scores
+* A career-fit assessment
+* A movie recommendation from the OMDb API
+* Random pictures of the visitor's favourite pets
 
 ## Features
 
-- HTTP Basic Authentication protecting all assignment routes and resources
-- Single-page front end that dynamically fetches `psycho.html`
-- Server-side form storage in JSON format
-- Server-side psychological profile analysis
-- OMDb movie recommendation fetched via REST API
-- Random pet image download from dog, cat, and duck APIs
-- Dockerized deployment
+* **Single-page front end**: the landing page fetches the questionnaire fragment and renders results without page reloads.
+* **Server-side validation** with Pydantic models: bounded text fields, a 1–5 range for every answer, enumerated choices and birth-year checks.
+* **Big Five scoring**: the 20 answers map to extraversion, conscientiousness, openness, agreeableness and emotional stability, with negatively worded items reverse-scored.
+* **Career fit**: each job choice is matched against the traits most relevant to it and given a suitability score and verdict.
+* **External APIs**: a movie recommendation from the OMDb API, and pet images from the dog.ceo, TheCatAPI and random-d.uk APIs. The images are downloaded and stored on the server.
+* **HTTP Basic authentication** on every route, including the stored images.
+* **JSON persistence**: the last submission and the generated profile are saved as JSON and exposed at `/view/input` and `/view/profile`.
 
-## Credentials
+## Configuration
 
-Set your own 8-digit student ID before submission. The assignment requires the same value for both username and password.
-
-```bash
-export STUDENT_ID=23010093
-export OMDB_API_KEY=your_omdb_api_key
-```
+| Variable | Default | Purpose |
+|---|---|---|
+| `APP_USERNAME` | `demo` | Basic-auth username |
+| `APP_PASSWORD` | `demo` | Basic-auth password |
+| `OMDB_API_KEY` | *(empty)* | [OMDb](https://www.omdbapi.com/apikey.aspx) key; without it the app still suggests a title but skips the live lookup |
 
 ## Run Locally
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
+export APP_USERNAME=demo APP_PASSWORD=change-me OMDB_API_KEY=your_omdb_key
 uvicorn main:app --reload
 ```
 
-Open [http://127.0.0.1:8000](http://127.0.0.1:8000) and log in with your student ID for both username and password.
+Open <http://127.0.0.1:8000> and sign in with the configured credentials.
 
-## Build and Run with Docker
+## Run with Docker
 
 ```bash
-docker build -t assignment1-profile .
+docker build -t personality-profiler .
 docker run --rm -p 8000:8000 \
-  -e STUDENT_ID=23010093 \
-  -e OMDB_API_KEY=your_omdb_api_key \
-  assignment1-profile
+  -e APP_USERNAME=demo -e APP_PASSWORD=change-me \
+  -e OMDB_API_KEY=your_omdb_key \
+  personality-profiler
 ```
 
-## Assignment Routes
+## Routes
 
-- `/` - landing page SPA
-- `/form` - HTML form fragment
-- `/submit` - save form data on the server
-- `/analyze` - generate profile data and pet images
-- `/view/input` - serialized saved input data
-- `/view/profile` - serialized generated profile
-- `/images/{filename}` - protected image delivery
+| Route | Description |
+|---|---|
+| `GET /` | Single-page application shell |
+| `GET /form` | Questionnaire HTML fragment |
+| `POST /submit` | Validate and store a submission |
+| `POST /analyze` | Build the profile and fetch the movie and pet images |
+| `GET /view/input` | Stored submission (JSON) |
+| `GET /view/profile` | Generated profile (JSON) |
+| `GET /images/{filename}` | Stored pet images (authenticated) |
+
+## Project Structure
+
+```
+.
+├─ main.py              # FastAPI app: models, scoring, external APIs, routes
+├─ templates/
+│  ├─ index.html        # SPA shell
+│  └─ psycho.html       # questionnaire fragment
+├─ static/
+│  ├─ app.js            # front-end logic (fetch, render results)
+│  └─ style.css
+├─ requirements.txt
+└─ Dockerfile
+```

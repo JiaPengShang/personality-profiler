@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Psychological Profiling</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <h1>Online Psychological Profiling</h1>
+      <p>
+        This single-page interface collects your psychological profiling form, saves the submitted data on the server,
+        runs a playful profile analysis, recommends a movie through OMDb, and displays random pet images fetched by the server.
+      </p>
+      <div class="toolbar">
+        <button id="action-load-form" class="toolbar-button" onclick="loadForm(true)">Reload Form</button>
+        <button id="action-view-input" class="toolbar-button" onclick="loadInputData(true)">View Saved Input</button>
+        <button id="action-analyze" class="toolbar-button" onclick="analyzeProfile(true)">Run Analysis</button>
+        <button id="action-view-profile" class="toolbar-button" onclick="loadProfileData(true)">View Profile</button>
+      </div>
+      <div id="global-status" class="status">Ready. Load or edit the form, then save and analyze.</div>
+    </section>
+
+    <section class="layout">
+      <div class="stack">
+        <section class="panel">
+          <h2>Input Form</h2>
+          <p>The form is fetched from the back end as an HTML fragment and injected into this page.</p>
+          <div id="form-area"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Saved Input Data</h2>
+          <p>Your submitted values are shown in a human-readable summary instead of raw JSON.</p>
+          <div id="input-area" class="empty">No input data loaded yet.</div>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel">
+          <h2>Psychological Profile</h2>
+          <p>The profile view includes your summary, job suitability, trait insights, movie recommendation, and pet images.</p>
+          <div id="profile-area" class="empty">No profile loaded yet.</div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

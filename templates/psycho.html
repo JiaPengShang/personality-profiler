@@ -1,0 +1,270 @@
+<form id="profile-form" class="profile-form">
+  <section class="form-section">
+    <h3>Personal Details</h3>
+    <div class="grid-two">
+      <label>
+        <span>Name</span>
+        <input type="text" name="name" placeholder="e.g. Alex Morgan" required>
+      </label>
+      <label>
+        <span>Birth Year</span>
+        <input type="number" name="birthyear" min="1900" max="2100" placeholder="e.g. 1995" required>
+      </label>
+      <label>
+        <span>Country of Birth</span>
+        <input type="text" name="birthplace" placeholder="e.g. Auckland" required>
+      </label>
+      <label>
+        <span>Current Residence</span>
+        <input type="text" name="residence" placeholder="e.g. Wellington" required>
+      </label>
+    </div>
+
+    <fieldset class="radio-group">
+      <legend>Gender</legend>
+      <label><input type="radio" name="gender" value="M" checked> Male</label>
+      <label><input type="radio" name="gender" value="F"> Female</label>
+      <label><input type="radio" name="gender" value="X"> Prefer not to say</label>
+    </fieldset>
+  </section>
+
+  <section class="form-section">
+    <h3>Personality Check</h3>
+    <p class="form-hint">Rate each statement from 1 to 5, where 1 means "Disagree" and 5 means "Agree".</p>
+
+    <div class="question-list">
+      <div class="question-item">
+        <p>1. I am talkative.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question1" value="1" checked> 1</label>
+          <label><input type="radio" name="question1" value="2"> 2</label>
+          <label><input type="radio" name="question1" value="3"> 3</label>
+          <label><input type="radio" name="question1" value="4"> 4</label>
+          <label><input type="radio" name="question1" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>2. I do a thorough job.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question2" value="1" checked> 1</label>
+          <label><input type="radio" name="question2" value="2"> 2</label>
+          <label><input type="radio" name="question2" value="3"> 3</label>
+          <label><input type="radio" name="question2" value="4"> 4</label>
+          <label><input type="radio" name="question2" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>3. I am original and come up with new ideas.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question3" value="1" checked> 1</label>
+          <label><input type="radio" name="question3" value="2"> 2</label>
+          <label><input type="radio" name="question3" value="3"> 3</label>
+          <label><input type="radio" name="question3" value="4"> 4</label>
+          <label><input type="radio" name="question3" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>4. I am helpful and unselfish with others.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question4" value="1" checked> 1</label>
+          <label><input type="radio" name="question4" value="2"> 2</label>
+          <label><input type="radio" name="question4" value="3"> 3</label>
+          <label><input type="radio" name="question4" value="4"> 4</label>
+          <label><input type="radio" name="question4" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>5. I can be somewhat careless.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question5" value="1" checked> 1</label>
+          <label><input type="radio" name="question5" value="2"> 2</label>
+          <label><input type="radio" name="question5" value="3"> 3</label>
+          <label><input type="radio" name="question5" value="4"> 4</label>
+          <label><input type="radio" name="question5" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>6. I am relaxed and handle stress well.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question6" value="1" checked> 1</label>
+          <label><input type="radio" name="question6" value="2"> 2</label>
+          <label><input type="radio" name="question6" value="3"> 3</label>
+          <label><input type="radio" name="question6" value="4"> 4</label>
+          <label><input type="radio" name="question6" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>7. I am curious about many things.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question7" value="1" checked> 1</label>
+          <label><input type="radio" name="question7" value="2"> 2</label>
+          <label><input type="radio" name="question7" value="3"> 3</label>
+          <label><input type="radio" name="question7" value="4"> 4</label>
+          <label><input type="radio" name="question7" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>8. I am full of energy.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question8" value="1" checked> 1</label>
+          <label><input type="radio" name="question8" value="2"> 2</label>
+          <label><input type="radio" name="question8" value="3"> 3</label>
+          <label><input type="radio" name="question8" value="4"> 4</label>
+          <label><input type="radio" name="question8" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>9. I start quarrels with others.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question9" value="1" checked> 1</label>
+          <label><input type="radio" name="question9" value="2"> 2</label>
+          <label><input type="radio" name="question9" value="3"> 3</label>
+          <label><input type="radio" name="question9" value="4"> 4</label>
+          <label><input type="radio" name="question9" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>10. I am a reliable worker.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question10" value="1" checked> 1</label>
+          <label><input type="radio" name="question10" value="2"> 2</label>
+          <label><input type="radio" name="question10" value="3"> 3</label>
+          <label><input type="radio" name="question10" value="4"> 4</label>
+          <label><input type="radio" name="question10" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>11. I am a deep thinker.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question11" value="1" checked> 1</label>
+          <label><input type="radio" name="question11" value="2"> 2</label>
+          <label><input type="radio" name="question11" value="3"> 3</label>
+          <label><input type="radio" name="question11" value="4"> 4</label>
+          <label><input type="radio" name="question11" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>12. I tend to be disorganized.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question12" value="1" checked> 1</label>
+          <label><input type="radio" name="question12" value="2"> 2</label>
+          <label><input type="radio" name="question12" value="3"> 3</label>
+          <label><input type="radio" name="question12" value="4"> 4</label>
+          <label><input type="radio" name="question12" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>13. I worry a lot.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question13" value="1" checked> 1</label>
+          <label><input type="radio" name="question13" value="2"> 2</label>
+          <label><input type="radio" name="question13" value="3"> 3</label>
+          <label><input type="radio" name="question13" value="4"> 4</label>
+          <label><input type="radio" name="question13" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>14. I tend to be quiet.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question14" value="1" checked> 1</label>
+          <label><input type="radio" name="question14" value="2"> 2</label>
+          <label><input type="radio" name="question14" value="3"> 3</label>
+          <label><input type="radio" name="question14" value="4"> 4</label>
+          <label><input type="radio" name="question14" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>15. I tend to be lazy.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question15" value="1" checked> 1</label>
+          <label><input type="radio" name="question15" value="2"> 2</label>
+          <label><input type="radio" name="question15" value="3"> 3</label>
+          <label><input type="radio" name="question15" value="4"> 4</label>
+          <label><input type="radio" name="question15" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>16. I am sometimes shy.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question16" value="1" checked> 1</label>
+          <label><input type="radio" name="question16" value="2"> 2</label>
+          <label><input type="radio" name="question16" value="3"> 3</label>
+          <label><input type="radio" name="question16" value="4"> 4</label>
+          <label><input type="radio" name="question16" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>17. I am sometimes rude to others.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question17" value="1" checked> 1</label>
+          <label><input type="radio" name="question17" value="2"> 2</label>
+          <label><input type="radio" name="question17" value="3"> 3</label>
+          <label><input type="radio" name="question17" value="4"> 4</label>
+          <label><input type="radio" name="question17" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>18. I tend to find fault with others.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question18" value="1" checked> 1</label>
+          <label><input type="radio" name="question18" value="2"> 2</label>
+          <label><input type="radio" name="question18" value="3"> 3</label>
+          <label><input type="radio" name="question18" value="4"> 4</label>
+          <label><input type="radio" name="question18" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>19. I get nervous easily.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question19" value="1" checked> 1</label>
+          <label><input type="radio" name="question19" value="2"> 2</label>
+          <label><input type="radio" name="question19" value="3"> 3</label>
+          <label><input type="radio" name="question19" value="4"> 4</label>
+          <label><input type="radio" name="question19" value="5"> 5</label>
+        </div>
+      </div>
+      <div class="question-item">
+        <p>20. I like to work in a team.</p>
+        <div class="scale-row">
+          <label><input type="radio" name="question20" value="1" checked> 1</label>
+          <label><input type="radio" name="question20" value="2"> 2</label>
+          <label><input type="radio" name="question20" value="3"> 3</label>
+          <label><input type="radio" name="question20" value="4"> 4</label>
+          <label><input type="radio" name="question20" value="5"> 5</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h3>Preferences</h3>
+    <label class="stacked">
+      <span>Most appealing job</span>
+      <select name="job" required>
+        <option value="ceo">CEO of a large corporation</option>
+        <option value="astronaut">Astronaut</option>
+        <option value="doctor">Medical doctor</option>
+        <option value="model">Fashion model</option>
+        <option value="rockstar">Rock star</option>
+        <option value="garbage">Refuse collection operative</option>
+      </select>
+    </label>
+
+    <fieldset class="checkbox-group">
+      <legend>Pet choices</legend>
+      <label><input type="checkbox" name="pets" value="dog" checked> Dog</label>
+      <label><input type="checkbox" name="pets" value="cat"> Cat</label>
+      <label><input type="checkbox" name="pets" value="duck" checked> Duck</label>
+    </fieldset>
+
+    <label class="stacked">
+      <span>Personal comment</span>
+      <textarea name="message" rows="5">Give me a straight answer. I can take it!</textarea>
+    </label>
+  </section>
+
+  <div class="form-actions">
+    <button type="submit">Save Input</button>
+    <button type="button" onclick="analyzeProfile()">Analyze Profile</button>
+  </div>
+</form>

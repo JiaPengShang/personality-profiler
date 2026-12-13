@@ -1,0 +1,10 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+saved_images
+input_data.json
+profile_data.json
+.env
+.DS_Store
